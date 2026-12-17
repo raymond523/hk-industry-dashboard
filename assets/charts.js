@@ -180,8 +180,40 @@ window.addEventListener("resize", () => {
   }
 });
 
+function renderBarSegmentChart(containerEl, seg) {
+  if (!window.echarts || !containerEl || !seg || !seg.items || !seg.items.length) return;
+  const existing = chartInstances.get(containerEl);
+  if (existing) existing.dispose();
+
+  const chart = window.echarts.init(containerEl);
+  chartInstances.set(containerEl, chart);
+
+  const labels = seg.items.map((i) => i.label.length > 26 ? i.label.slice(0, 25) + "…" : i.label);
+  const hasGender = seg.items.some((i) => i.male !== undefined && i.female !== undefined);
+
+  const series = hasGender
+    ? [
+        { name: "Male", type: "bar", data: seg.items.map((i) => i.male), itemStyle: { color: "#1d4ed8" } },
+        { name: "Female", type: "bar", data: seg.items.map((i) => i.female), itemStyle: { color: "#0f766e" } },
+      ]
+    : [
+        { name: seg.unit || "Value", type: "bar", data: seg.items.map((i) => i.value), itemStyle: { color: "#2563eb" } },
+      ];
+
+  chart.setOption({
+    animation: false,
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, confine: true },
+    legend: hasGender ? { top: 0, textStyle: { fontSize: 11 } } : undefined,
+    grid: { left: 130, right: 18, top: hasGender ? 26 : 10, bottom: 24 },
+    xAxis: { type: "value", name: seg.unit || "", nameTextStyle: { fontSize: 10 }, axisLabel: { fontSize: 10 } },
+    yAxis: { type: "category", data: labels, inverse: true, axisLabel: { fontSize: 10.5 } },
+    series,
+  });
+}
+
 window.HKCharts = {
   disposeAllCharts,
   renderTimeSeriesChart,
+  renderBarSegmentChart,
   periodToNumeric,
 };

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "registry_version": "0.4-score-roles-2026-12-16",
   "events_version": "1.0-phase0-verified-2026-12-17",
-  "generated_at_hkt": "2026-12-17T15:18:35+08:00",
+  "generated_at_hkt": "2026-12-17T15:47:13+08:00",
   "industry_id": "real_estate_construction",
   "industry_name": "Real estate & construction",
   "scores": {
@@ -15634,6 +15634,84 @@
         {
           "period": "2026-Q3",
           "value": 21000.0
+        }
+      ]
+    }
+  ],
+  "customer_segments": [
+    {
+      "id": "population_age_mix",
+      "title": "Hong Kong Population by Age Band (2026 mid-year)",
+      "unit": "'000 persons",
+      "period": "2026-06",
+      "source": "C&SD Table 110-01001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=110-01001&lang=en&full_series=1",
+      "items": [
+        {
+          "label": "0–14",
+          "value": 688.4
+        },
+        {
+          "label": "15–24",
+          "value": 584.0
+        },
+        {
+          "label": "25–44",
+          "value": 2039.1
+        },
+        {
+          "label": "45–64",
+          "value": 2372.7
+        },
+        {
+          "label": "65+",
+          "value": 1592.9
+        }
+      ]
+    },
+    {
+      "id": "earnings_by_age_sex",
+      "title": "Median Monthly Earnings by Age & Sex (2026-09)",
+      "unit": "HK$",
+      "period": "2026-09",
+      "source": "C&SD Table 210-06314",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=210-06314&lang=en&full_series=1",
+      "items": [
+        {
+          "label": "15 - 24",
+          "value": 14700.0,
+          "male": 15000.0,
+          "female": 13000.0
+        },
+        {
+          "label": "25 - 34",
+          "value": 23500.0,
+          "male": 25000.0,
+          "female": 21000.0
+        },
+        {
+          "label": "35 - 44",
+          "value": 25000.0,
+          "male": 30000.0,
+          "female": 19100.0
+        },
+        {
+          "label": "45 - 54",
+          "value": 21800.0,
+          "male": 29500.0,
+          "female": 17200.0
+        },
+        {
+          "label": "55 - 59",
+          "value": 20000.0,
+          "male": 23000.0,
+          "female": 17000.0
+        },
+        {
+          "label": "≥60",
+          "value": 16000.0,
+          "male": 18700.0,
+          "female": 14000.0
         }
       ]
     }

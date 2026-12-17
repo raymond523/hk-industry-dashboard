@@ -457,6 +457,64 @@ async function renderCompareMode() {
   }
 }
 
+function renderWhatChanged(manifest) {
+  const sec = document.getElementById("what-changed-section");
+  const body = document.getElementById("what-changed-body");
+  const wc = manifest.what_changed || {};
+  const alerts = wc.active_alerts || [];
+  const changes = wc.score_changes || [];
+  if (!alerts.length && !changes.length) {
+    sec.classList.add("hidden");
+    return;
+  }
+  sec.classList.remove("hidden");
+  const parts = [];
+  if (alerts.length) {
+    parts.push(
+      `<div><strong>Threshold Alerts:</strong><ul class="exec-bullets" style="margin-top:4px;">` +
+        alerts.map((a) => `<li><span class="badge badge-stale">${a.industry_name}</span> ${a.message}</li>`).join("") +
+        `</ul></div>`
+    );
+  }
+  if (changes.length) {
+    parts.push(
+      `<div style="margin-top:8px;"><strong>Score Moves Since Prior Snapshot:</strong> ` +
+        changes.map((c) => `<span class="badge badge-secondary">${c.industry_name} ${c.score}: ${c.previous} → ${c.current} (${c.delta > 0 ? "+" : ""}${c.delta})</span>`).join(" ") +
+        `</div>`
+    );
+  }
+  body.innerHTML = parts.join("");
+}
+
+function renderCustomerSegments(snapshot) {
+  const sec = document.getElementById("segments-section");
+  const grid = document.getElementById("segments-grid");
+  const segs = snapshot.customer_segments || [];
+  if (!segs.length) {
+    sec.classList.add("hidden");
+    return;
+  }
+  sec.classList.remove("hidden");
+  grid.innerHTML = "";
+  for (const seg of segs) {
+    const card = document.createElement("div");
+    card.className = "ind-card";
+    card.innerHTML = `
+      <div class="ind-header">
+        <h3 class="ind-title">${seg.title}</h3>
+        <span class="badge badge-fresh">${seg.period || ""}</span>
+      </div>
+      <div class="ind-chart" style="height:230px;"></div>
+      <div class="ind-footer">
+        <span>Unit: ${seg.unit}</span>
+        <span>Source: <a href="${seg.source_url}" target="_blank" rel="noopener">${seg.source}</a></span>
+      </div>
+    `;
+    grid.appendChild(card);
+    window.HKCharts.renderBarSegmentChart(card.querySelector(".ind-chart"), seg);
+  }
+}
+
 async function renderCurrentIndustry() {
   window.HKCharts.disposeAllCharts();
   document.getElementById("drilldown-section").classList.add("hidden");
@@ -465,8 +523,10 @@ async function renderCurrentIndustry() {
 
   renderScores(snapshot);
   renderExecutiveBullets(snapshot);
+  renderWhatChanged(state.manifest);
   renderEventsStrip(events);
   renderSpreadAndBacktest(snapshot, events);
+  renderCustomerSegments(snapshot);
   renderTabs(snapshot);
   renderIndicatorCards(snapshot, events);
   renderScenario(snapshot);

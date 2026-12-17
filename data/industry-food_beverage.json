@@ -2,7 +2,7 @@
   "schema_version": 1,
   "registry_version": "0.4-score-roles-2026-12-16",
   "events_version": "1.0-phase0-verified-2026-12-17",
-  "generated_at_hkt": "2026-12-17T15:18:35+08:00",
+  "generated_at_hkt": "2026-12-17T15:47:13+08:00",
   "industry_id": "food_beverage",
   "industry_name": "Food & Beverage",
   "scores": {
@@ -15875,6 +15875,126 @@
         {
           "period": "2026-Q3",
           "value": 21000.0
+        }
+      ]
+    }
+  ],
+  "customer_segments": [
+    {
+      "id": "restaurant_type_mix",
+      "title": "Restaurant Receipts by Type of Restaurant (2026-Q3)",
+      "unit": "HK$ million",
+      "period": "2026-Q3",
+      "source": "C&SD Table 625-68003",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=625-68003&lang=en&full_series=1",
+      "items": [
+        {
+          "label": "Chinese restaurants",
+          "value": 9414.0
+        },
+        {
+          "label": "Non-Chinese restaurants",
+          "value": 9310.0
+        },
+        {
+          "label": "Fast food shops",
+          "value": 6329.0
+        },
+        {
+          "label": "Miscellaneous eating and drinking places",
+          "value": 2214.0
+        },
+        {
+          "label": "Bars",
+          "value": 223.0
+        }
+      ]
+    },
+    {
+      "id": "visitor_source_mix",
+      "title": "Visitor Arrivals by Source Market (2026-10)",
+      "unit": "persons",
+      "period": "2026-10",
+      "source": "C&SD Table 650-80001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=650-80001&lang=en&full_series=1",
+      "items": [
+        {
+          "label": "Chinese Mainland",
+          "value": 3971128.0
+        },
+        {
+          "label": "South and Southeast Asia",
+          "value": 313790.0
+        },
+        {
+          "label": "Europe",
+          "value": 214272.0
+        },
+        {
+          "label": "The Americas",
+          "value": 184715.0
+        },
+        {
+          "label": "North Asia",
+          "value": 131199.0
+        },
+        {
+          "label": "Taiwan",
+          "value": 127800.0
+        },
+        {
+          "label": "Macao",
+          "value": 95110.0
+        },
+        {
+          "label": "Australia, New Zealand and South Pacific",
+          "value": 65147.0
+        }
+      ]
+    },
+    {
+      "id": "earnings_by_age_sex",
+      "title": "Median Monthly Earnings by Age & Sex (2026-09)",
+      "unit": "HK$",
+      "period": "2026-09",
+      "source": "C&SD Table 210-06314",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=210-06314&lang=en&full_series=1",
+      "items": [
+        {
+          "label": "15 - 24",
+          "value": 14700.0,
+          "male": 15000.0,
+          "female": 13000.0
+        },
+        {
+          "label": "25 - 34",
+          "value": 23500.0,
+          "male": 25000.0,
+          "female": 21000.0
+        },
+        {
+          "label": "35 - 44",
+          "value": 25000.0,
+          "male": 30000.0,
+          "female": 19100.0
+        },
+        {
+          "label": "45 - 54",
+          "value": 21800.0,
+          "male": 29500.0,
+          "female": 17200.0
+        },
+        {
+          "label": "55 - 59",
+          "value": 20000.0,
+          "male": 23000.0,
+          "female": 17000.0
+        },
+        {
+          "label": "≥60",
+          "value": 16000.0,
+          "male": 18700.0,
+          "female": 14000.0
         }
       ]
     }
