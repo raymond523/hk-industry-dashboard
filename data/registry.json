@@ -1,0 +1,1196 @@
+{
+  "categories": [
+    "revenue_demand",
+    "customer_base_profile",
+    "customer_spending_pricing",
+    "competition_supply_capacity",
+    "costs",
+    "profitability_productivity",
+    "financing_debt_credit_risk",
+    "external_macro",
+    "social_search_digital",
+    "talent_capacity"
+  ],
+  "indicators": [
+    {
+      "category": "revenue_demand",
+      "direction": 1,
+      "frequency": "quarterly",
+      "indicator_id": "gdp_by_economic_activity_real",
+      "name": "GDP / value added by economic activity (chained dollars)",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 3,
+        "import_export_wholesale": 3,
+        "retail_consumer": 2,
+        "tourism_hotels": 3,
+        "food_beverage": 2,
+        "transport_logistics_aviation_shipping": 3,
+        "real_estate_construction": 3,
+        "professional_business_services": 3,
+        "ict_digital": 3,
+        "manufacturing_industrial": 3,
+        "healthcare_education_personal": 2
+      },
+      "source": "C&SD Table 310-34501",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=310-34501&lang=en&full_series=1",
+      "timing": "coincident",
+      "reason": "Sizes each sector's real output pool; separates structural expansion from price-only growth (revenue).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "customer_spending_pricing",
+      "direction": 1,
+      "frequency": "quarterly",
+      "indicator_id": "private_consumption_expenditure",
+      "name": "Private consumption expenditure, real % change",
+      "relevance": {
+        "financial_services": 1,
+        "insurance": 2,
+        "import_export_wholesale": 0,
+        "retail_consumer": 3,
+        "tourism_hotels": 2,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 1,
+        "real_estate_construction": 1,
+        "professional_business_services": 1,
+        "ict_digital": 2,
+        "manufacturing_industrial": 0,
+        "healthcare_education_personal": 3
+      },
+      "source": "C&SD Table 310-30001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=310-30001&lang=en&full_series=1",
+      "timing": "coincident",
+      "reason": "The household wallet in aggregate; leads discretionary categories before outlet-level sales confirm it (revenue).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "customer_base_profile",
+      "direction": 1,
+      "frequency": "annual",
+      "indicator_id": "population_by_age_sex",
+      "name": "Population by sex and age group",
+      "relevance": {
+        "financial_services": 2,
+        "insurance": 3,
+        "import_export_wholesale": 0,
+        "retail_consumer": 3,
+        "tourism_hotels": 1,
+        "food_beverage": 2,
+        "transport_logistics_aviation_shipping": 1,
+        "real_estate_construction": 3,
+        "professional_business_services": 1,
+        "ict_digital": 2,
+        "manufacturing_industrial": 1,
+        "healthcare_education_personal": 3
+      },
+      "source": "C&SD Table 110-01001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=110-01001&lang=en&full_series=1",
+      "timing": "lagging",
+      "reason": "Defines the local customer universe and ageing mix that drive demand by category (customer base/profile).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "customer_spending_pricing",
+      "direction": 1,
+      "frequency": "quarterly",
+      "indicator_id": "median_household_income",
+      "name": "Median monthly domestic household income by household size",
+      "relevance": {
+        "financial_services": 2,
+        "insurance": 3,
+        "import_export_wholesale": 0,
+        "retail_consumer": 3,
+        "tourism_hotels": 2,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 0,
+        "real_estate_construction": 3,
+        "professional_business_services": 1,
+        "ict_digital": 2,
+        "manufacturing_industrial": 0,
+        "healthcare_education_personal": 3
+      },
+      "source": "C&SD Table 130-06606",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=130-06606&lang=en&full_series=1",
+      "timing": "coincident",
+      "verified": "2026-12-15: JSON API returned Success with matching table title",
+      "reason": "Spending capacity by household size; sets price-tier headroom and rent/mortgage affordability (customer spending).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "customer_base_profile",
+      "direction": -1,
+      "frequency": "monthly",
+      "indicator_id": "unemployment_rate",
+      "name": "Labour force, employment, unemployment and underemployment",
+      "relevance": {
+        "financial_services": 2,
+        "insurance": 2,
+        "import_export_wholesale": 2,
+        "retail_consumer": 3,
+        "tourism_hotels": 2,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 2,
+        "real_estate_construction": 3,
+        "professional_business_services": 2,
+        "ict_digital": 2,
+        "manufacturing_industrial": 2,
+        "healthcare_education_personal": 2
+      },
+      "source": "C&SD Table 210-06101",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=210-06101&lang=en&full_series=1",
+      "timing": "coincident",
+      "reason": "Earning-consumer share and income security; also signals labour-market slack for hiring (customer base + talent).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": -1
+        },
+        {
+          "score": "risk",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "competition_supply_capacity",
+      "direction": 1,
+      "frequency": "quarterly",
+      "indicator_id": "establishments_vacancies_by_industry",
+      "name": "Establishments, persons engaged, vacancies and vacancy rate by industry",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 3,
+        "import_export_wholesale": 3,
+        "retail_consumer": 3,
+        "tourism_hotels": 3,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 3,
+        "real_estate_construction": 3,
+        "professional_business_services": 3,
+        "ict_digital": 3,
+        "manufacturing_industrial": 3,
+        "healthcare_education_personal": 3
+      },
+      "source": "C&SD Table 215-16001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=215-16001&lang=en&full_series=1",
+      "timing": "coincident",
+      "reason": "Counts competitors and B2B customers, and unfilled posts show capacity strain (competition/supply + talent).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        },
+        {
+          "score": "profit",
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "category": "costs",
+      "direction": -1,
+      "frequency": "quarterly",
+      "indicator_id": "wage_index_by_industry",
+      "name": "Nominal wage indices by industry section",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 3,
+        "import_export_wholesale": 3,
+        "retail_consumer": 3,
+        "tourism_hotels": 3,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 3,
+        "real_estate_construction": 3,
+        "professional_business_services": 3,
+        "ict_digital": 3,
+        "manufacturing_industrial": 3,
+        "healthcare_education_personal": 3
+      },
+      "source": "C&SD Table 220-19001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=220-19001&lang=en&full_series=1",
+      "timing": "coincident",
+      "reason": "Sector-specific staff-cost inflation, usually the largest controllable cost line (costs/profit).",
+      "score_roles": [
+        {
+          "score": "profit",
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "category": "customer_spending_pricing",
+      "direction": -1,
+      "frequency": "monthly",
+      "indicator_id": "cpi_by_component",
+      "name": "Consumer Price Indices by component",
+      "relevance": {
+        "financial_services": 1,
+        "insurance": 2,
+        "import_export_wholesale": 1,
+        "retail_consumer": 3,
+        "tourism_hotels": 2,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 2,
+        "real_estate_construction": 2,
+        "professional_business_services": 1,
+        "ict_digital": 1,
+        "manufacturing_industrial": 1,
+        "healthcare_education_personal": 3
+      },
+      "source": "C&SD Table 510-60001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=510-60001&lang=en&full_series=1",
+      "timing": "coincident",
+      "reason": "What customers must spend elsewhere (food, housing, transport) and the inflation firms can pass through (spending/pricing).",
+      "score_roles": [
+        {
+          "score": "profit",
+          "sign": -1
+        },
+        {
+          "score": "revenue",
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "category": "profitability_productivity",
+      "direction": 1,
+      "frequency": "quarterly",
+      "indicator_id": "producer_price_index_services",
+      "name": "Producer price indices of selected service industries",
+      "relevance": {
+        "financial_services": 2,
+        "insurance": 2,
+        "import_export_wholesale": 1,
+        "retail_consumer": 1,
+        "tourism_hotels": 3,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 3,
+        "real_estate_construction": 2,
+        "professional_business_services": 3,
+        "ict_digital": 3,
+        "manufacturing_industrial": 1,
+        "healthcare_education_personal": 2
+      },
+      "source": "C&SD Table 520-63001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=520-63001&lang=en&full_series=1",
+      "timing": "coincident",
+      "reason": "Output prices firms actually achieve; compared with payroll it gives the price-cost spread (profit).",
+      "score_roles": [
+        {
+          "score": "profit",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "revenue_demand",
+      "direction": 1,
+      "frequency": "monthly",
+      "indicator_id": "merchandise_trade_aggregate",
+      "name": "External merchandise trade: imports, total exports, balance",
+      "relevance": {
+        "financial_services": 2,
+        "insurance": 1,
+        "import_export_wholesale": 3,
+        "retail_consumer": 1,
+        "tourism_hotels": 0,
+        "food_beverage": 0,
+        "transport_logistics_aviation_shipping": 3,
+        "real_estate_construction": 0,
+        "professional_business_services": 2,
+        "ict_digital": 1,
+        "manufacturing_industrial": 3,
+        "healthcare_education_personal": 0
+      },
+      "source": "C&SD Table 410-50001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=410-50001&lang=en&full_series=1",
+      "timing": "coincident",
+      "reason": "The revenue pool itself for traders/wholesalers and the cargo pipeline for logistics (revenue).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "revenue_demand",
+      "direction": 1,
+      "frequency": "monthly",
+      "indicator_id": "port_cargo_throughput",
+      "name": "Port cargo throughput",
+      "relevance": {
+        "financial_services": 0,
+        "insurance": 0,
+        "import_export_wholesale": 3,
+        "retail_consumer": 0,
+        "tourism_hotels": 0,
+        "food_beverage": 0,
+        "transport_logistics_aviation_shipping": 3,
+        "real_estate_construction": 0,
+        "professional_business_services": 0,
+        "ict_digital": 0,
+        "manufacturing_industrial": 2,
+        "healthcare_education_personal": 0
+      },
+      "source": "C&SD Table 410-55110",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=410-55110&lang=en&full_series=1",
+      "timing": "coincident",
+      "reason": "Physical volume behind shipping, terminal and forwarding fees, independent of cargo value (revenue).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "revenue_demand",
+      "direction": 1,
+      "frequency": "monthly",
+      "indicator_id": "retail_sales_by_outlet",
+      "name": "Retail sales value and volume by type of retail outlet",
+      "relevance": {
+        "financial_services": 1,
+        "insurance": 0,
+        "import_export_wholesale": 2,
+        "retail_consumer": 3,
+        "tourism_hotels": 2,
+        "food_beverage": 2,
+        "transport_logistics_aviation_shipping": 0,
+        "real_estate_construction": 1,
+        "professional_business_services": 0,
+        "ict_digital": 2,
+        "manufacturing_industrial": 1,
+        "healthcare_education_personal": 1
+      },
+      "source": "C&SD Table 620-67002",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=620-67002&lang=en&full_series=1",
+      "timing": "coincident",
+      "verified": "2026-12-15: JSON API returned Success with matching table title",
+      "reason": "Value vs volume by outlet type separates price inflation from unit demand by category (revenue).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "social_search_digital",
+      "direction": 1,
+      "frequency": "monthly",
+      "indicator_id": "online_retail_sales",
+      "name": "Online retail sales by selected type of retail outlet",
+      "relevance": {
+        "financial_services": 0,
+        "insurance": 0,
+        "import_export_wholesale": 2,
+        "retail_consumer": 3,
+        "tourism_hotels": 1,
+        "food_beverage": 1,
+        "transport_logistics_aviation_shipping": 2,
+        "real_estate_construction": 0,
+        "professional_business_services": 1,
+        "ict_digital": 3,
+        "manufacturing_industrial": 1,
+        "healthcare_education_personal": 1
+      },
+      "source": "C&SD Table 620-67031",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=620-67031&lang=en&full_series=1",
+      "timing": "coincident",
+      "verified": "2026-12-15: JSON API returned Success with matching table title",
+      "reason": "Channel shift: how much demand is moving online and which categories lead (revenue + digital).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "profitability_productivity",
+      "direction": 1,
+      "frequency": "quarterly",
+      "indicator_id": "restaurant_receipts_purchases",
+      "name": "Total restaurant receipts and restaurant purchases",
+      "relevance": {
+        "financial_services": 0,
+        "insurance": 0,
+        "import_export_wholesale": 1,
+        "retail_consumer": 2,
+        "tourism_hotels": 2,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 0,
+        "real_estate_construction": 1,
+        "professional_business_services": 0,
+        "ict_digital": 1,
+        "manufacturing_industrial": 1,
+        "healthcare_education_personal": 1
+      },
+      "source": "C&SD Table 625-68001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=625-68001&lang=en&full_series=1",
+      "timing": "coincident",
+      "reason": "Receipts vs food purchases in one survey gives an F&B gross-margin proxy (revenue + profit).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        },
+        {
+          "score": "profit",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "revenue_demand",
+      "direction": 1,
+      "frequency": "quarterly",
+      "indicator_id": "business_receipts_index_services",
+      "name": "Business receipts indices for service industries and domains",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 3,
+        "import_export_wholesale": 3,
+        "retail_consumer": 2,
+        "tourism_hotels": 3,
+        "food_beverage": 2,
+        "transport_logistics_aviation_shipping": 3,
+        "real_estate_construction": 3,
+        "professional_business_services": 3,
+        "ict_digital": 3,
+        "manufacturing_industrial": 1,
+        "healthcare_education_personal": 2
+      },
+      "source": "C&SD Table 660-69001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=660-69001&lang=en&full_series=1",
+      "timing": "coincident",
+      "reason": "Closest official quarterly revenue proxy for service industries without a sales survey (revenue).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "customer_base_profile",
+      "direction": 1,
+      "frequency": "monthly",
+      "indicator_id": "visitor_arrivals_by_source",
+      "name": "Visitor arrivals by nationality/region",
+      "relevance": {
+        "financial_services": 2,
+        "insurance": 2,
+        "import_export_wholesale": 0,
+        "retail_consumer": 3,
+        "tourism_hotels": 3,
+        "food_beverage": 2,
+        "transport_logistics_aviation_shipping": 2,
+        "real_estate_construction": 1,
+        "professional_business_services": 0,
+        "ict_digital": 1,
+        "manufacturing_industrial": 0,
+        "healthcare_education_personal": 1
+      },
+      "source": "C&SD Table 650-80001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=650-80001&lang=en&full_series=1",
+      "timing": "coincident",
+      "reason": "Inbound customer count by source market; different markets spend very differently (customer base).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "customer_spending_pricing",
+      "direction": 1,
+      "frequency": "annual",
+      "indicator_id": "visitor_per_capita_spending",
+      "name": "Per-capita spending by type of visitor",
+      "relevance": {
+        "financial_services": 1,
+        "insurance": 1,
+        "import_export_wholesale": 0,
+        "retail_consumer": 3,
+        "tourism_hotels": 3,
+        "food_beverage": 2,
+        "transport_logistics_aviation_shipping": 1,
+        "real_estate_construction": 0,
+        "professional_business_services": 0,
+        "ict_digital": 0,
+        "manufacturing_industrial": 0,
+        "healthcare_education_personal": 1
+      },
+      "source": "C&SD Table 650-80004",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=650-80004&lang=en&full_series=1",
+      "timing": "lagging",
+      "reason": "Spend per visitor converts arrivals into revenue and shows mix quality, not just footfall (customer spending).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "revenue_demand",
+      "direction": 1,
+      "frequency": "monthly",
+      "indicator_id": "sme_diffusion_receipts_orders",
+      "name": "SME diffusion indices: business receipts, new orders, employment",
+      "relevance": {
+        "financial_services": 2,
+        "insurance": 2,
+        "import_export_wholesale": 3,
+        "retail_consumer": 3,
+        "tourism_hotels": 3,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 3,
+        "real_estate_construction": 3,
+        "professional_business_services": 3,
+        "ict_digital": 2,
+        "manufacturing_industrial": 2,
+        "healthcare_education_personal": 2
+      },
+      "source": "C&SD Table 330-40001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=330-40001&lang=en&full_series=1",
+      "timing": "leading",
+      "reason": "Forward-looking receipts/new-orders breadth among SMEs, ahead of hard sales data (revenue, leading).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "financing_debt_credit_risk",
+      "direction": -1,
+      "frequency": "monthly",
+      "indicator_id": "sme_credit_need_access",
+      "name": "SMEs reporting credit need and access to credit (easy/fair/tight)",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 2,
+        "import_export_wholesale": 3,
+        "retail_consumer": 3,
+        "tourism_hotels": 3,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 3,
+        "real_estate_construction": 3,
+        "professional_business_services": 2,
+        "ict_digital": 2,
+        "manufacturing_industrial": 3,
+        "healthcare_education_personal": 2
+      },
+      "source": "C&SD Table 330-40002",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=330-40002&lang=en&full_series=1",
+      "timing": "leading",
+      "reason": "Whether SMEs can fund working capital; tight access precedes delayed payments and closures (debt/credit risk).",
+      "score_roles": [
+        {
+          "score": "risk",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "profitability_productivity",
+      "direction": 1,
+      "frequency": "quarterly",
+      "indicator_id": "business_expectations_profit",
+      "name": "Business tendency: expected business situation and profit situation",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 3,
+        "import_export_wholesale": 3,
+        "retail_consumer": 3,
+        "tourism_hotels": 3,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 3,
+        "real_estate_construction": 3,
+        "professional_business_services": 3,
+        "ict_digital": 3,
+        "manufacturing_industrial": 3,
+        "healthcare_education_personal": 2
+      },
+      "source": "C&SD Tables 330-41001 and 330-41021",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=330-41021&lang=en&full_series=1",
+      "timing": "leading",
+      "reason": "Managers' own outlook for business and profit next quarter (profit, leading).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        },
+        {
+          "score": "profit",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "costs",
+      "direction": -1,
+      "frequency": "quarterly",
+      "indicator_id": "construction_cost_labour_materials",
+      "name": "Construction labour and materials cost indices",
+      "relevance": {
+        "financial_services": 0,
+        "insurance": 0,
+        "import_export_wholesale": 0,
+        "retail_consumer": 1,
+        "tourism_hotels": 1,
+        "food_beverage": 1,
+        "transport_logistics_aviation_shipping": 1,
+        "real_estate_construction": 3,
+        "professional_business_services": 2,
+        "ict_digital": 0,
+        "manufacturing_industrial": 1,
+        "healthcare_education_personal": 1
+      },
+      "source": "C&SD Tables 615-21001 and 615-21002",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=615-21001&lang=en&full_series=1",
+      "timing": "coincident",
+      "reason": "The two main contractor cost lines; vs works value it shows margin squeeze (costs/profit).",
+      "score_roles": [
+        {
+          "score": "profit",
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "category": "financing_debt_credit_risk",
+      "direction": -1,
+      "frequency": "monthly",
+      "indicator_id": "bank_loans_by_economic_sector",
+      "name": "Bank loans and advances for use in Hong Kong by economic sector",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 1,
+        "import_export_wholesale": 3,
+        "retail_consumer": 3,
+        "tourism_hotels": 3,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 3,
+        "real_estate_construction": 3,
+        "professional_business_services": 2,
+        "ict_digital": 2,
+        "manufacturing_industrial": 3,
+        "healthcare_education_personal": 2
+      },
+      "source": "HKMA Open API",
+      "source_url": "https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/banking/loans-by-sector-lb?segment=new&offset=0",
+      "timing": "coincident",
+      "reason": "Outstanding bank credit by sector: the official corporate-debt proxy, read against receipts growth (debt/credit risk).",
+      "score_roles": [
+        {
+          "score": "risk",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "financing_debt_credit_risk",
+      "direction": -1,
+      "frequency": "daily",
+      "indicator_id": "hibor",
+      "name": "HIBOR fixing by tenor (daily)",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 2,
+        "import_export_wholesale": 2,
+        "retail_consumer": 2,
+        "tourism_hotels": 2,
+        "food_beverage": 2,
+        "transport_logistics_aviation_shipping": 2,
+        "real_estate_construction": 3,
+        "professional_business_services": 2,
+        "ict_digital": 2,
+        "manufacturing_industrial": 2,
+        "healthcare_education_personal": 1
+      },
+      "source": "HKMA Open API",
+      "source_url": "https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/hk-interbank-ir-daily?segment=hibor.fixing&offset=0",
+      "timing": "leading",
+      "reason": "Floating-rate borrowing cost and mortgage burden; refinancing pressure for leveraged sectors (debt/costs).",
+      "score_roles": [
+        {
+          "score": "risk",
+          "sign": 1
+        },
+        {
+          "score": "profit",
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "category": "financing_debt_credit_risk",
+      "direction": -1,
+      "frequency": "monthly",
+      "indicator_id": "residential_mortgage_delinquency",
+      "name": "Residential mortgage outstanding, delinquency ratio, new loan pricing",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 1,
+        "import_export_wholesale": 0,
+        "retail_consumer": 2,
+        "tourism_hotels": 1,
+        "food_beverage": 1,
+        "transport_logistics_aviation_shipping": 0,
+        "real_estate_construction": 3,
+        "professional_business_services": 1,
+        "ict_digital": 0,
+        "manufacturing_industrial": 0,
+        "healthcare_education_personal": 0
+      },
+      "source": "HKMA Open API",
+      "source_url": "https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/banking/residential-mortgage-survey?segment=new&offset=0",
+      "timing": "lagging",
+      "reason": "Household debt stress and bank asset quality; early warning for property-linked demand (credit risk).",
+      "score_roles": [
+        {
+          "score": "risk",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "costs",
+      "direction": -1,
+      "frequency": "monthly",
+      "indicator_id": "property_rents_prices_rvd",
+      "name": "Property prices, rents, yields, transactions, vacancy, completions by type",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 2,
+        "import_export_wholesale": 2,
+        "retail_consumer": 3,
+        "tourism_hotels": 3,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 3,
+        "real_estate_construction": 3,
+        "professional_business_services": 3,
+        "ict_digital": 2,
+        "manufacturing_industrial": 3,
+        "healthcare_education_personal": 3
+      },
+      "source": "Rating & Valuation Department via DATA.GOV.HK (CSV/API mix; convert to JSON)",
+      "source_url": "https://data.gov.hk/en-data/dataset/hk-rvd-tsinfo_rvd-property-market-statistics",
+      "timing": "coincident",
+      "reason": "Occupancy cost by property type/district and landlord pricing power; also collateral values (costs + revenue for landlords).",
+      "score_roles": [
+        {
+          "score": "profit",
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "category": "revenue_demand",
+      "direction": 1,
+      "frequency": "monthly",
+      "indicator_id": "hotel_occupancy_room_rate",
+      "name": "Hotel occupancy rate and average achieved room rate by category/district",
+      "relevance": {
+        "financial_services": 0,
+        "insurance": 0,
+        "import_export_wholesale": 0,
+        "retail_consumer": 2,
+        "tourism_hotels": 3,
+        "food_beverage": 0,
+        "transport_logistics_aviation_shipping": 1,
+        "real_estate_construction": 1,
+        "professional_business_services": 1,
+        "ict_digital": 0,
+        "manufacturing_industrial": 0,
+        "healthcare_education_personal": 0
+      },
+      "source": "HKTB via DATA.GOV.HK / Culture, Sports & Tourism Bureau (CSV; convert to JSON)",
+      "source_url": "https://data.gov.hk/en-datasets/provider/hk-cstb",
+      "timing": "coincident",
+      "reason": "Occupancy x achieved rate = rooms revenue per available room, the hotel top line (revenue).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        },
+        {
+          "score": "profit",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "customer_base_profile",
+      "direction": 1,
+      "frequency": "monthly",
+      "indicator_id": "company_incorporations_dissolutions",
+      "name": "Company incorporations, dissolutions and liquidations",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 2,
+        "import_export_wholesale": 3,
+        "retail_consumer": 2,
+        "tourism_hotels": 2,
+        "food_beverage": 2,
+        "transport_logistics_aviation_shipping": 2,
+        "real_estate_construction": 2,
+        "professional_business_services": 3,
+        "ict_digital": 3,
+        "manufacturing_industrial": 2,
+        "healthcare_education_personal": 2
+      },
+      "source": "Companies Registry via DATA.GOV.HK (CSV/API mix; convert to JSON)",
+      "source_url": "https://data.gov.hk/en-data/api/3/action/organization_show?id=hk-cr",
+      "timing": "coincident",
+      "reason": "Customer birth/death for B2B industries and a distress/exit signal (customer base + risk).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        },
+        {
+          "score": "risk",
+          "sign": -1
+        }
+      ]
+    },
+    {
+      "category": "social_search_digital",
+      "direction": 1,
+      "frequency": "annual",
+      "indicator_id": "business_it_usage_ecommerce",
+      "name": "Companies using computers/smartphones/Internet/web presence; e-commerce",
+      "relevance": {
+        "financial_services": 2,
+        "insurance": 2,
+        "import_export_wholesale": 3,
+        "retail_consumer": 3,
+        "tourism_hotels": 2,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 2,
+        "real_estate_construction": 2,
+        "professional_business_services": 3,
+        "ict_digital": 3,
+        "manufacturing_industrial": 2,
+        "healthcare_education_personal": 2
+      },
+      "source": "C&SD Table 720-87001",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=720-87001&lang=en&full_series=1",
+      "timing": "lagging",
+      "reason": "How digitised each client sector is; sizes the addressable market for ICT and e-commerce services (customer base/digital).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "social_search_digital",
+      "direction": 1,
+      "frequency": "daily",
+      "indicator_id": "social_mentions_sentiment",
+      "name": "Social mention volume, unique authors, sentiment, share of voice by industry keyword dictionary (EN/TC/SC)",
+      "relevance": {
+        "financial_services": 2,
+        "insurance": 2,
+        "import_export_wholesale": 1,
+        "retail_consumer": 3,
+        "tourism_hotels": 3,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 1,
+        "real_estate_construction": 2,
+        "professional_business_services": 2,
+        "ict_digital": 3,
+        "manufacturing_industrial": 1,
+        "healthcare_education_personal": 3
+      },
+      "source": "Official platform APIs or licensed social-listening provider; not government data",
+      "source_url": "",
+      "timing": "leading",
+      "reason": "Daily demand and reputation shifts weeks before monthly sales data; price-resistance and closure chatter (leading revenue/risk).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "category": "social_search_digital",
+      "direction": 1,
+      "frequency": "weekly",
+      "indicator_id": "search_interest_reviews_jobads",
+      "name": "Search interest, review rating/count velocity, job-ad volume by industry",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 2,
+        "import_export_wholesale": 2,
+        "retail_consumer": 3,
+        "tourism_hotels": 3,
+        "food_beverage": 3,
+        "transport_logistics_aviation_shipping": 2,
+        "real_estate_construction": 2,
+        "professional_business_services": 3,
+        "ict_digital": 3,
+        "manufacturing_industrial": 2,
+        "healthcare_education_personal": 3
+      },
+      "source": "Google Trends / review platforms / job boards via official or licensed access; not government data",
+      "source_url": "",
+      "timing": "leading",
+      "reason": "Search = intent, review velocity = footfall proxy, job ads = expansion or freeze intent (leading revenue/talent).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "indicator_id": "daily_passenger_traffic",
+      "name": "Daily passenger traffic by control point and passenger type (HK residents / Mainland visitors / other visitors), arrivals and departures",
+      "category": "customer_base_profile",
+      "direction": 1,
+      "timing": "leading",
+      "frequency": "daily",
+      "source": "Immigration Department via DATA.GOV.HK (CSV; Filter API v2 where resource supports it, else ETL to JSON)",
+      "source_url": "https://data.gov.hk/en-data/dataset/hk-immd-set5-statistics-daily-passenger-traffic",
+      "relevance": {
+        "financial_services": 2,
+        "insurance": 1,
+        "import_export_wholesale": 0,
+        "retail_consumer": 3,
+        "tourism_hotels": 3,
+        "food_beverage": 2,
+        "transport_logistics_aviation_shipping": 2,
+        "real_estate_construction": 1,
+        "professional_business_services": 0,
+        "ict_digital": 1,
+        "manufacturing_industrial": 0,
+        "healthcare_education_personal": 1
+      },
+      "note": "Build two derived series: visitor arrivals and net resident outflow; do not net them into one number.",
+      "reason": "Daily net border flow: visitor inflow vs resident northbound outflow that leaks local spending (customer base, near-real-time).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "indicator_id": "credit_card_lending",
+      "name": "Credit card lending survey: receivables, rollover, delinquent amount, charge-off",
+      "category": "customer_spending_pricing",
+      "direction": 1,
+      "timing": "coincident",
+      "frequency": "quarterly",
+      "source": "HKMA Open API",
+      "source_url": "https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/banking/credit-card-lending-survey?offset=0",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 1,
+        "import_export_wholesale": 0,
+        "retail_consumer": 3,
+        "tourism_hotels": 1,
+        "food_beverage": 2,
+        "transport_logistics_aviation_shipping": 0,
+        "real_estate_construction": 1,
+        "professional_business_services": 1,
+        "ict_digital": 1,
+        "manufacturing_industrial": 0,
+        "healthcare_education_personal": 2
+      },
+      "note": "Direction differs by component: receivables positive for spending; delinquency/charge-off negative for risk. Score components separately.",
+      "reason": "Card receivables show consumer spending appetite; delinquency/charge-off show household stress (spending + credit risk).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        },
+        {
+          "score": "risk",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "indicator_id": "money_supply_deposits",
+      "name": "Money supply components (M1/M2/M3) and deposit mix",
+      "category": "customer_spending_pricing",
+      "direction": 1,
+      "timing": "coincident",
+      "frequency": "monthly",
+      "source": "HKMA Open API",
+      "source_url": "https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/money/supply-components-all?segment=new&offset=0",
+      "relevance": {
+        "financial_services": 3,
+        "insurance": 2,
+        "import_export_wholesale": 1,
+        "retail_consumer": 2,
+        "tourism_hotels": 1,
+        "food_beverage": 1,
+        "transport_logistics_aviation_shipping": 1,
+        "real_estate_construction": 2,
+        "professional_business_services": 1,
+        "ict_digital": 1,
+        "manufacturing_industrial": 1,
+        "healthcare_education_personal": 1
+      },
+      "reason": "Household/corporate liquidity vs savings lock-up in time deposits that suppresses discretionary spend (spending/financing).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "indicator_id": "laden_container_throughput",
+      "name": "Laden container throughput (TEU)",
+      "category": "revenue_demand",
+      "direction": 1,
+      "timing": "coincident",
+      "frequency": "quarterly",
+      "source": "C&SD Table 410-55291",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=410-55291&lang=en&full_series=1",
+      "relevance": {
+        "financial_services": 0,
+        "insurance": 0,
+        "import_export_wholesale": 3,
+        "retail_consumer": 1,
+        "tourism_hotels": 0,
+        "food_beverage": 0,
+        "transport_logistics_aviation_shipping": 3,
+        "real_estate_construction": 0,
+        "professional_business_services": 0,
+        "ict_digital": 0,
+        "manufacturing_industrial": 2,
+        "healthcare_education_personal": 0
+      },
+      "reason": "Loaded TEUs are the billable unit for terminals, shipping and forwarding, cleaner than total TEUs (revenue).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "indicator_id": "median_earnings_by_age_sex",
+      "name": "Median monthly employment earnings by age and sex",
+      "category": "customer_base_profile",
+      "direction": 1,
+      "timing": "coincident",
+      "frequency": "quarterly",
+      "source": "C&SD Table 210-06314",
+      "source_url": "https://www.censtatd.gov.hk/api/get.php?id=210-06314&lang=en&full_series=1",
+      "relevance": {
+        "financial_services": 2,
+        "insurance": 3,
+        "import_export_wholesale": 0,
+        "retail_consumer": 3,
+        "tourism_hotels": 1,
+        "food_beverage": 2,
+        "transport_logistics_aviation_shipping": 1,
+        "real_estate_construction": 2,
+        "professional_business_services": 1,
+        "ict_digital": 2,
+        "manufacturing_industrial": 1,
+        "healthcare_education_personal": 3
+      },
+      "reason": "Income by age/sex segment for targeting and price-tier design, beyond the household median (customer profile/spending).",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        }
+      ]
+    },
+    {
+      "indicator_id": "insurance_premiums_claims",
+      "name": "Insurance gross/new office premiums, claims and underwriting result by long-term and general business",
+      "category": "revenue_demand",
+      "direction": 1,
+      "timing": "lagging",
+      "frequency": "semi-annual",
+      "source": "Insurance Authority provisional statistics (confirm URL/format in Phase 0; likely XLS/PDF, ETL to JSON)",
+      "source_url": "",
+      "relevance": {
+        "financial_services": 1,
+        "insurance": 3,
+        "import_export_wholesale": 0,
+        "retail_consumer": 0,
+        "tourism_hotels": 0,
+        "food_beverage": 0,
+        "transport_logistics_aviation_shipping": 0,
+        "real_estate_construction": 0,
+        "professional_business_services": 0,
+        "ict_digital": 0,
+        "manufacturing_industrial": 0,
+        "healthcare_education_personal": 1
+      },
+      "reason": "Premiums are the insurance top line and claims/underwriting result its margin; the only module that separates Insurance from banking/securities revenue (revenue + profit).",
+      "note": "Direction differs by component: premiums positive, claims negative. Score components separately. Mind RBC-regime series breaks from 2024.",
+      "score_roles": [
+        {
+          "score": "revenue",
+          "sign": 1
+        },
+        {
+          "score": "profit",
+          "sign": 1
+        }
+      ]
+    }
+  ],
+  "industries": [
+    "financial_services",
+    "insurance",
+    "import_export_wholesale",
+    "retail_consumer",
+    "tourism_hotels",
+    "food_beverage",
+    "transport_logistics_aviation_shipping",
+    "real_estate_construction",
+    "professional_business_services",
+    "ict_digital",
+    "manufacturing_industrial",
+    "healthcare_education_personal"
+  ],
+  "note": "Relevance 0=hide, 1=background, 2=secondary (◐), 3=headline (●). Each indicator carries a 'reason' explaining why the module is used. C&SD pattern: https://www.censtatd.gov.hk/api/get.php?id={TABLE_ID}&lang=en&full_series=1",
+  "prepared": "2026-12-14",
+  "version": "0.4-score-roles-2026-12-16",
+  "score_note": "score_roles: which headline score(s) the indicator feeds and with what sign (+1 higher is better for revenue/profit; for risk +1 higher means more risk). Combined with relevance weight and 5-year percentile per plan Section 5."
+}

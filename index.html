@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hong Kong Industry Revenue &amp; Profit Prospect Dashboard</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+  <script src="assets/charts.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <h1>Hong Kong Industry Revenue &amp; Profit Prospect Dashboard</h1>
+        <p class="subtitle">P&amp;L Driver Engine · Data-driven industry filtering across 12 Hong Kong sectors</p>
+      </div>
+      <div class="top-meta">
+        <span id="manifest-timestamp" class="badge badge-neutral">Loading snapshot…</span>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="control-group">
+        <label for="industry-select">Industry</label>
+        <select id="industry-select" aria-label="Select industry"></select>
+      </div>
+      <div class="control-group">
+        <label for="range-select">Chart Range</label>
+        <select id="range-select" aria-label="Select chart date range">
+          <option value="3">3 Years</option>
+          <option value="5" selected>5 Years</option>
+          <option value="10">10 Years</option>
+          <option value="all">All History</option>
+        </select>
+      </div>
+      <div class="control-group toggle-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="toggle-annotations" checked />
+          Event annotations
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="toggle-bg-events" />
+          Background events (rel 1)
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="toggle-bg-indicators" />
+          Background indicators (rel 1)
+        </label>
+      </div>
+      <div class="control-group">
+        <button id="btn-compare" class="btn btn-secondary" type="button">Compare 2–3 Industries</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Limitations Banner (Rule 12) -->
+    <section class="limitations-banner" aria-label="Methodology and data limitations">
+      <strong>Scope &amp; Limitations:</strong>
+      Official data lags (~1 month monthly; longer for quarterly/annual). Company-debt indicators use
+      <em>HKMA bank-lending proxies</em> (Hong Kong open data does not publish whole-industry private corporate debt).
+      The social/search layer is a separate leading indicator capped at 15% of Revenue (Phase 2).
+      Scores compare each industry against <strong>its own 5-year history only</strong> (e.g. Retail 60 ≠ Insurance 60 in absolute profit).
+      Event annotations provide context, not proven causation, and never adjust scores.
+    </section>
+
+    <!-- Compare Mode Drawer (hidden by default) -->
+    <section id="compare-section" class="panel hidden" aria-label="Industry comparison">
+      <div class="panel-header">
+        <h2>Compare Industries (2–3 side by side)</h2>
+        <button id="btn-close-compare" class="btn btn-small" type="button">Close</button>
+      </div>
+      <div id="compare-selectors" class="compare-selectors"></div>
+      <div id="compare-grid" class="compare-grid"></div>
+    </section>
+
+    <!-- Headline Score Row -->
+    <section class="scores-row" id="scores-row" aria-label="Headline prospect scores"></section>
+
+    <!-- Score Component Drill-Down Drawer -->
+    <section id="drilldown-section" class="panel hidden" aria-label="Score component drill-down">
+      <div class="panel-header">
+        <h2 id="drilldown-title">Score Component Drill-Down</h2>
+        <button id="btn-close-drilldown" class="btn btn-small" type="button">Close</button>
+      </div>
+      <p class="muted" id="drilldown-note"></p>
+      <div class="table-wrap">
+        <table class="data-table" id="drilldown-table">
+          <thead>
+            <tr>
+              <th>Indicator</th>
+              <th>Rel</th>
+              <th>Weight</th>
+              <th>Signal</th>
+              <th>5-Yr Pct</th>
+              <th>Sign</th>
+              <th>Adjusted</th>
+              <th>Contribution</th>
+              <th>Period &amp; Source</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Executive Summary Strip -->
+    <section class="panel" id="exec-summary-section">
+      <h2>Executive Summary</h2>
+      <ul id="exec-bullets" class="exec-bullets"></ul>
+    </section>
+
+    <!-- Active Events Strip (Interactive Context Legend) -->
+    <section class="panel" id="events-strip-section">
+      <div class="panel-header">
+        <h2>Relevant Hong Kong Events &amp; Policy Annotations</h2>
+        <span class="muted">Filtered by industry relevance (2–3). Click an event for details.</span>
+      </div>
+      <div id="events-chips" class="events-chips"></div>
+      <div id="event-detail-box" class="event-detail-box hidden"></div>
+    </section>
+
+    <!-- Spread & Back-Test Charts -->
+    <section class="two-col-charts">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 id="spread-chart-title">Price vs Cost Spread</h2>
+        </div>
+        <div id="spread-chart" class="chart-box"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Phase 1 Score Back-Test (Last 12 Periods)</h2>
+        </div>
+        <div id="backtest-chart" class="chart-box"></div>
+      </div>
+    </section>
+
+    <!-- P&L Perspective Tabs -->
+    <nav class="tabs" id="pnl-tabs" role="tablist" aria-label="P&amp;L perspective tabs"></nav>
+
+    <!-- Indicator Cards Grid -->
+    <section id="indicators-grid" class="indicators-grid" aria-label="Industry indicators"></section>
+
+    <!-- Scenario Simulator & Export Panel -->
+    <section class="panel" id="scenario-section">
+      <div class="panel-header">
+        <h2>Scenario Simulator &amp; Data Export</h2>
+        <span id="scenario-note" class="muted"></span>
+      </div>
+      <div class="scenario-layout">
+        <div class="sliders-col" id="scenario-sliders"></div>
+        <div class="scenario-output">
+          <div class="sim-metric">
+            <span class="sim-label">Estimated Revenue Impact</span>
+            <span id="sim-rev-impact" class="sim-value">0.0%</span>
+          </div>
+          <div class="sim-metric">
+            <span class="sim-label">Estimated Operating Profit Impact</span>
+            <span id="sim-profit-impact" class="sim-value">0.0%</span>
+          </div>
+          <div class="export-actions">
+            <button id="btn-export-json" class="btn btn-primary" type="button">Download Industry JSON</button>
+            <button id="btn-export-csv" class="btn btn-secondary" type="button">Download Observations CSV</button>
+            <button id="btn-copy-sources" class="btn btn-secondary" type="button">Copy Source Links</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Sources &amp; Attribution:</strong> Hong Kong Census and Statistics Department (C&amp;SD),
+        Hong Kong Monetary Authority (HKMA), Immigration Department, Rating and Valuation Department (RVD),
+        Companies Registry, HKTB/CSTB via DATA.GOV.HK, and Insurance Authority.
+      </div>
+      <div id="footer-versions" class="muted"></div>
+    </div>
+  </footer>
+</body>
+</html>

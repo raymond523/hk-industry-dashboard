@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "registry_version": "0.4-score-roles-2026-12-16",
+  "events_version": "1.0-phase0-verified-2026-12-17",
+  "generated_at_hkt": "2026-12-17T15:18:35+08:00",
+  "industries": [
+    {
+      "id": "retail_consumer",
+      "name": "Retail & consumer goods",
+      "file": "data/industry-retail_consumer.json"
+    },
+    {
+      "id": "food_beverage",
+      "name": "Food & Beverage",
+      "file": "data/industry-food_beverage.json"
+    },
+    {
+      "id": "insurance",
+      "name": "Insurance",
+      "file": "data/industry-insurance.json"
+    },
+    {
+      "id": "financial_services",
+      "name": "Financial services",
+      "file": "data/industry-financial_services.json"
+    },
+    {
+      "id": "tourism_hotels",
+      "name": "Tourism & hotels",
+      "file": "data/industry-tourism_hotels.json"
+    },
+    {
+      "id": "import_export_wholesale",
+      "name": "Import/export & wholesale",
+      "file": "data/industry-import_export_wholesale.json"
+    },
+    {
+      "id": "transport_logistics_aviation_shipping",
+      "name": "Transport/logistics/aviation/shipping",
+      "file": "data/industry-transport_logistics_aviation_shipping.json"
+    },
+    {
+      "id": "real_estate_construction",
+      "name": "Real estate & construction",
+      "file": "data/industry-real_estate_construction.json"
+    },
+    {
+      "id": "professional_business_services",
+      "name": "Professional & business services",
+      "file": "data/industry-professional_business_services.json"
+    },
+    {
+      "id": "ict_digital",
+      "name": "ICT & digital",
+      "file": "data/industry-ict_digital.json"
+    },
+    {
+      "id": "manufacturing_industrial",
+      "name": "Manufacturing & industrial",
+      "file": "data/industry-manufacturing_industrial.json"
+    },
+    {
+      "id": "healthcare_education_personal",
+      "name": "Healthcare, education & personal services",
+      "file": "data/industry-healthcare_education_personal.json"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "cr_incorporations",
+      "vintage": "2026",
+      "fetched_at_hkt": "2026-12-17T15:05:56+08:00",
+      "row_count": 13,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_110-01001",
+      "vintage": "2026",
+      "fetched_at_hkt": "2026-12-17T15:05:23+08:00",
+      "row_count": 66,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_130-06606",
+      "vintage": "2026-Q3",
+      "fetched_at_hkt": "2026-12-17T15:05:24+08:00",
+      "row_count": 167,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_210-06101",
+      "vintage": "2026-10",
+      "fetched_at_hkt": "2026-12-17T15:05:26+08:00",
+      "row_count": 436,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_210-06314",
+      "vintage": "2026-Q3",
+      "fetched_at_hkt": "2026-12-17T15:05:50+08:00",
+      "row_count": 167,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_215-16001",
+      "vintage": "2026-Q2",
+      "fetched_at_hkt": "2026-12-17T15:05:28+08:00",
+      "row_count": 1166,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_220-19001",
+      "vintage": "2026-Q2",
+      "fetched_at_hkt": "2026-12-17T15:05:29+08:00",
+      "row_count": 1080,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_310-30001",
+      "vintage": "2026-Q3",
+      "fetched_at_hkt": "2026-12-17T15:05:21+08:00",
+      "row_count": 211,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_310-34501",
+      "vintage": "2026-Q2",
+      "fetched_at_hkt": "2026-12-17T15:05:20+08:00",
+      "row_count": 1166,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_330-40001",
+      "vintage": "2026-11",
+      "fetched_at_hkt": "2026-12-17T15:05:45+08:00",
+      "row_count": 2232,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_330-40002",
+      "vintage": "2026-11",
+      "fetched_at_hkt": "2026-12-17T15:05:46+08:00",
+      "row_count": 126,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_330-41021",
+      "vintage": "2026-Q3",
+      "fetched_at_hkt": "2026-12-17T15:05:47+08:00",
+      "row_count": 649,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_410-50001",
+      "vintage": "2026-10",
+      "fetched_at_hkt": "2026-12-17T15:05:34+08:00",
+      "row_count": 898,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_410-55110",
+      "vintage": "2026-Q3",
+      "fetched_at_hkt": "2026-12-17T15:05:35+08:00",
+      "row_count": 119,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_410-55291",
+      "vintage": "2026-Q3",
+      "fetched_at_hkt": "2026-12-17T15:05:36+08:00",
+      "row_count": 111,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_510-60001",
+      "vintage": "2026-10",
+      "fetched_at_hkt": "2026-12-17T15:05:30+08:00",
+      "row_count": 553,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_510-60002",
+      "vintage": null,
+      "fetched_at_hkt": "2026-12-17T15:05:31+08:00",
+      "row_count": 0,
+      "status": "empty"
+    },
+    {
+      "source_id": "csd_520-63001",
+      "vintage": "2026-Q3",
+      "fetched_at_hkt": "2026-12-17T15:05:33+08:00",
+      "row_count": 642,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_615-21001",
+      "vintage": "2026-09",
+      "fetched_at_hkt": "2026-12-17T15:05:48+08:00",
+      "row_count": 66,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_620-67002",
+      "vintage": "2026-10",
+      "fetched_at_hkt": "2026-12-17T15:05:39+08:00",
+      "row_count": 265,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_620-67031",
+      "vintage": "2026-10",
+      "fetched_at_hkt": "2026-12-17T15:05:40+08:00",
+      "row_count": 82,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_625-68001",
+      "vintage": "2026-Q3",
+      "fetched_at_hkt": "2026-12-17T15:05:40+08:00",
+      "row_count": 176,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_650-80001",
+      "vintage": "2026-10",
+      "fetched_at_hkt": "2026-12-17T15:05:43+08:00",
+      "row_count": 274,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_650-80004",
+      "vintage": "2025",
+      "fetched_at_hkt": "2026-12-17T15:05:44+08:00",
+      "row_count": 25,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_660-69001",
+      "vintage": "2026-Q3",
+      "fetched_at_hkt": "2026-12-17T15:05:42+08:00",
+      "row_count": 1016,
+      "status": "ok"
+    },
+    {
+      "source_id": "csd_720-87001",
+      "vintage": "2025",
+      "fetched_at_hkt": "2026-12-17T15:05:48+08:00",
+      "row_count": 17,
+      "status": "ok"
+    },
+    {
+      "source_id": "hkma_credit_card",
+      "vintage": "2026-Q3",
+      "fetched_at_hkt": "2026-12-17T15:05:54+08:00",
+      "row_count": 200,
+      "status": "ok"
+    },
+    {
+      "source_id": "hkma_hibor",
+      "vintage": "2026-11-30",
+      "fetched_at_hkt": "2026-12-17T15:05:54+08:00",
+      "row_count": 88,
+      "status": "ok"
+    },
+    {
+      "source_id": "hkma_loans_by_sector",
+      "vintage": "2026-09",
+      "fetched_at_hkt": "2026-12-17T15:05:50+08:00",
+      "row_count": 384,
+      "status": "ok"
+    },
+    {
+      "source_id": "hkma_money_supply",
+      "vintage": "2026-10",
+      "fetched_at_hkt": "2026-12-17T15:05:54+08:00",
+      "row_count": 200,
+      "status": "ok"
+    },
+    {
+      "source_id": "hkma_mortgage",
+      "vintage": "2026-10",
+      "fetched_at_hkt": "2026-12-17T15:05:54+08:00",
+      "row_count": 119,
+      "status": "ok"
+    },
+    {
+      "source_id": "hktb_hotel_occupancy",
+      "vintage": null,
+      "fetched_at_hkt": "2026-12-17T15:05:55+08:00",
+      "row_count": 0,
+      "status": "warn"
+    },
+    {
+      "source_id": "ia_provisional_stats",
+      "vintage": null,
+      "fetched_at_hkt": "2026-12-17T15:05:56+08:00",
+      "row_count": 0,
+      "status": "awaiting_local_xlsx"
+    },
+    {
+      "source_id": "immd_daily_passenger",
+      "vintage": "2026-12-16",
+      "fetched_at_hkt": "2026-12-17T15:05:55+08:00",
+      "row_count": 144,
+      "status": "ok"
+    },
+    {
+      "source_id": "rvd_property_rents",
+      "vintage": "2026-10",
+      "fetched_at_hkt": "2026-12-17T15:05:55+08:00",
+      "row_count": 4872,
+      "status": "ok"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/registry.json",
+      "sha256": "de7627c131c1bde86e1a2d8bec975597076c51237e3a19d04921a840fd0317dd",
+      "bytes": 42316,
+      "row_count": 36
+    },
+    {
+      "path": "data/events.json",
+      "sha256": "1a29e4f23b178e0d0c077480393a35ed261bcc6ff97803e55676eef93d832ec8",
+      "bytes": 18003,
+      "row_count": 17
+    },
+    {
+      "path": "data/industry-retail_consumer.json",
+      "sha256": "7fa0d81c82825342ce49743e3767bb33818011bd9f8691f9515806e44a2be359",
+      "bytes": 362938,
+      "row_count": 3718
+    },
+    {
+      "path": "data/industry-food_beverage.json",
+      "sha256": "17eb167df9445b5fcb4bc4ed6df9bbc3775789a3e63d4f4fbe763ecfb14d2263",
+      "bytes": 338204,
+      "row_count": 3473
+    },
+    {
+      "path": "data/industry-insurance.json",
+      "sha256": "92ccfd6d986398688b6fec92f23f9d9847fb95e0d275574f79a988aeca1f1c72",
+      "bytes": 312128,
+      "row_count": 3237
+    },
+    {
+      "path": "data/industry-financial_services.json",
+      "sha256": "915a7010298a2e1a5192273640e7230bbb8baf667f8079b73591980da60cf9f1",
+      "bytes": 343763,
+      "row_count": 3580
+    },
+    {
+      "path": "data/industry-tourism_hotels.json",
+      "sha256": "8c67b966d6db1e407ea2698d01c9b098391abe294bb0f3746c58dbd09b2d1044",
+      "bytes": 345089,
+      "row_count": 3584
+    },
+    {
+      "path": "data/industry-import_export_wholesale.json",
+      "sha256": "a3fe110ed7ca9ec2dbe1a5b0ef9c56b6b9116bfa5f11011c9817bee96406de17",
+      "bytes": 257605,
+      "row_count": 2710
+    },
+    {
+      "path": "data/industry-transport_logistics_aviation_shipping.json",
+      "sha256": "f2a7ca8796454c68a98be5c9f806cc37b2f55b10dd1c49b02bd92575151ec6bb",
+      "bytes": 322057,
+      "row_count": 3340
+    },
+    {
+      "path": "data/industry-real_estate_construction.json",
+      "sha256": "44711f5b2580a5b4a084b1ad6410f71fcd41e52191048a86447288807c50d440",
+      "bytes": 330516,
+      "row_count": 3441
+    },
+    {
+      "path": "data/industry-professional_business_services.json",
+      "sha256": "9d22ece0a7fdc48088ad491fd6769b38ca3ee2c7c008dcbaa73237d768ef2075",
+      "bytes": 294192,
+      "row_count": 3151
+    },
+    {
+      "path": "data/industry-ict_digital.json",
+      "sha256": "b2f235c5c2050259e90243bcbe46ae787880b8eff5abfd00c17cc04c0a4c910d",
+      "bytes": 342068,
+      "row_count": 3614
+    },
+    {
+      "path": "data/industry-manufacturing_industrial.json",
+      "sha256": "58153050ce5d67a08470f2bfa7d69503b81491923e3474fd8b92672e5693a777",
+      "bytes": 281561,
+      "row_count": 3009
+    },
+    {
+      "path": "data/industry-healthcare_education_personal.json",
+      "sha256": "24de6ad1b49d4380fe530d8a4f9d04cc01e4a0cee423872e65dfe99c5c989a1d",
+      "bytes": 307774,
+      "row_count": 3189
+    }
+  ]
+}

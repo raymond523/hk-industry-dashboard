@@ -1,0 +1,15 @@
+# Defensive boundary rules (belt and braces — private ETL lives in a separate folder/repo)
+*.py
+*.pyc
+__pycache__/
+.env
+.env.*
+raw/
+db/
+*.db
+*.duckdb
+*.sqlite
+*.sqlite3
+*.log
+logs/
+.DS_Store
