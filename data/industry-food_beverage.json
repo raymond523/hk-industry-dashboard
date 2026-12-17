@@ -2,7 +2,7 @@
   "schema_version": 1,
   "registry_version": "0.4-score-roles-2026-12-16",
   "events_version": "1.0-phase0-verified-2026-12-17",
-  "generated_at_hkt": "2026-12-17T15:47:13+08:00",
+  "generated_at_hkt": "2026-12-17T15:51:28+08:00",
   "industry_id": "food_beverage",
   "industry_name": "Food & Beverage",
   "scores": {
@@ -656,6 +656,31 @@
       "risk": 36.9
     }
   ],
+  "nowcast": {
+    "model_note": "Damped-trend score nowcast computed privately; rolling 1-step out-of-sample MAE & directional hit rate shown.",
+    "revenue": {
+      "status": "ok",
+      "current_score": 50.5,
+      "next_period_estimate": 48.8,
+      "band_low": 43.0,
+      "band_high": 54.6,
+      "direction": "Softening",
+      "backtest_mae": 5.13,
+      "backtest_hit_rate_pct": 62.5,
+      "backtest_n": 8
+    },
+    "profit": {
+      "status": "ok",
+      "current_score": 52.3,
+      "next_period_estimate": 52.6,
+      "band_low": 46.5,
+      "band_high": 58.7,
+      "direction": "Stable",
+      "backtest_mae": 4.43,
+      "backtest_hit_rate_pct": 50.0,
+      "backtest_n": 8
+    }
+  },
   "executive_bullets": [
     {
       "driver": "Revenue momentum",
@@ -16124,8 +16149,18 @@
   "scenario_coefficients": {
     "wage_share": 0.32,
     "rent_share": 0.18,
-    "input_share": 0.34,
+    "input_share": 0.322,
     "rate_sensitivity": 0.05,
-    "note": "Input share reflects food purchases proxy (Phase 1 baseline)"
+    "note": "Food input share (32.2%) calibrated from C&SD 625-68001 trailing 4Q purchases/receipts; wage/rent shares from ASEA baseline.",
+    "va_per_person_hkd_k": 218.5,
+    "va_reference_year": "2025",
+    "va_source": "C&SD Table 655-82101",
+    "calibration_status": "ASEA/Four-Key calibrated (2025)"
+  },
+  "hkex_listed_proxy": {
+    "status": "not_configured",
+    "label": "Listed-companies only (optional Phase 3 module)",
+    "note": "No HKEX listed-company CSV placed in private-etl/raw/hkex/; using HKMA bank-lending proxy only.",
+    "observations": []
   }
 }

@@ -2,9 +2,9 @@
   "schema_version": 1,
   "registry_version": "0.4-score-roles-2026-12-16",
   "events_version": "1.0-phase0-verified-2026-12-17",
-  "generated_at_hkt": "2026-12-17T15:47:13+08:00",
+  "generated_at_hkt": "2026-12-17T15:51:28+08:00",
   "what_changed": {
-    "generated_at_hkt": "2026-12-17T15:47:16+08:00",
+    "generated_at_hkt": "2026-12-17T15:51:33+08:00",
     "active_alerts": [],
     "score_changes": []
   },
@@ -332,74 +332,74 @@
     },
     {
       "path": "data/industry-retail_consumer.json",
-      "sha256": "17efc6c3abed2ec6ce1b55833c9a10b35a5babb2fb0787cf347c2b42949c03eb",
-      "bytes": 367034,
+      "sha256": "a55eba1974124c7542a8670c2e95aa876c30c1eded2d2f909781eb1936f15db9",
+      "bytes": 368167,
       "row_count": 3718
     },
     {
       "path": "data/industry-food_beverage.json",
-      "sha256": "39e86d8849471a76d428eb790991c779491f866011795435efc88588c063130b",
-      "bytes": 341161,
+      "sha256": "f80f0f1cf218394fcace18cce0fa3f1fb621aa2a84357bb807d4cc6c245234bb",
+      "bytes": 342359,
       "row_count": 3473
     },
     {
       "path": "data/industry-insurance.json",
-      "sha256": "70f321e8632486624813d8e3be3834c8377968910ae9514783cfa10af24474df",
-      "bytes": 315010,
+      "sha256": "a633380c2c75ead6421313a26cf619224e534724c35a3644689376247b2e51e5",
+      "bytes": 316147,
       "row_count": 3237
     },
     {
       "path": "data/industry-financial_services.json",
-      "sha256": "e773b50b762f9422ed7a57e1308e8dee0ed16b4609a999efdcd5050048388f63",
-      "bytes": 345628,
+      "sha256": "de0592357cd063f373a20f0f060dac82865be884dd579dfccca09589752a1a18",
+      "bytes": 346764,
       "row_count": 3580
     },
     {
       "path": "data/industry-tourism_hotels.json",
-      "sha256": "b617d48f3a9ea29a0a79f2f6abb1d4429e51d536d1b4975c7ef415851d5cac51",
-      "bytes": 346921,
+      "sha256": "f4fc258f89a2406ba0abf96cddc7b15739726d36d63b943f05a33a8f92a3f391",
+      "bytes": 348054,
       "row_count": 3584
     },
     {
       "path": "data/industry-import_export_wholesale.json",
-      "sha256": "c12864ad03c88ff34eaba50e531191ffd63a50b12f017339ddba89e53a8a9614",
-      "bytes": 259470,
+      "sha256": "669cb55f44834287d58132784ebf26e5fb414b0e1062cca2f2219989d536b99e",
+      "bytes": 260607,
       "row_count": 2710
     },
     {
       "path": "data/industry-transport_logistics_aviation_shipping.json",
-      "sha256": "6d32b05f7c151ed79b8f91d8980e5fe80038013dad8f156ad77f0f0479616f29",
-      "bytes": 323922,
+      "sha256": "90efa7bf461dace3c4a0f9a6087a4b2777ebfefee3ff08bb14073f24fd51441b",
+      "bytes": 325057,
       "row_count": 3340
     },
     {
       "path": "data/industry-real_estate_construction.json",
-      "sha256": "aa6d681dd6102b7519c2b193e640511bb4d018a3326ff7d8a2fe034bcdfc8d5c",
-      "bytes": 332381,
+      "sha256": "6cd4fbd046b58b9962060accaa3813aa25afc587130a4d89b55e146e5decca61",
+      "bytes": 333342,
       "row_count": 3441
     },
     {
       "path": "data/industry-professional_business_services.json",
-      "sha256": "3bedf18367c1463301560f19407edf58d2528b45b3c08ceb532ca4ba7e39565c",
-      "bytes": 296057,
+      "sha256": "fbfeaa3ede60f545a938310be1159af7180e2d9b308d30fb40dc70e1ed0dbf2e",
+      "bytes": 297190,
       "row_count": 3151
     },
     {
       "path": "data/industry-ict_digital.json",
-      "sha256": "2324aa0f62c8fc19d4b8604192d51069d598cf3faf4d6090c168c4218f94fd75",
-      "bytes": 343933,
+      "sha256": "51020f414dcd780f43a3a934d91dd63d00d1822b2de34f2327d62355dde2ce3d",
+      "bytes": 344896,
       "row_count": 3614
     },
     {
       "path": "data/industry-manufacturing_industrial.json",
-      "sha256": "7ae0342513baf7231be57a38555616b23a9bdb0d45f02219bb9c64ac965fd85d",
-      "bytes": 283426,
+      "sha256": "ec0f4cad7b59e1f6cb8a1a6ec925d5342df440fc65b43e70905edb656fdf243e",
+      "bytes": 284387,
       "row_count": 3009
     },
     {
       "path": "data/industry-healthcare_education_personal.json",
-      "sha256": "61451551185cc05d1fc5407e68a155b4372317519295a9455c150635e5ee2944",
-      "bytes": 309639,
+      "sha256": "19b0449645a132819b143fd6666dfd1cba3b04147544a807df4a5dbce60487a2",
+      "bytes": 310606,
       "row_count": 3189
     }
   ]

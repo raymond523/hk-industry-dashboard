@@ -515,6 +515,52 @@ function renderCustomerSegments(snapshot) {
   }
 }
 
+function renderNowcastAndProductivity(snapshot) {
+  const sec = document.getElementById("nowcast-section");
+  const grid = document.getElementById("nowcast-grid");
+  const nc = snapshot.nowcast;
+  const coeffs = snapshot.scenario_coefficients || {};
+  if (!nc || (!nc.revenue && !nc.profit)) {
+    sec.classList.add("hidden");
+    return;
+  }
+  sec.classList.remove("hidden");
+  document.getElementById("nowcast-note").textContent = nc.model_note || "";
+  grid.innerHTML = "";
+
+  const makeCard = (title, obj) => {
+    const div = document.createElement("div");
+    div.className = "compare-card";
+    if (!obj || obj.status !== "ok") {
+      div.innerHTML = `<h3 style="margin:0 0 6px;">${title}</h3><span class="muted">Insufficient history for nowcast.</span>`;
+      return div;
+    }
+    div.innerHTML = `
+      <h3 style="margin:0 0 6px;">${title}</h3>
+      <div>Next-period estimate: <strong>${obj.next_period_estimate}</strong> <span class="badge badge-secondary">${obj.direction}</span></div>
+      <div class="muted">1-sigma band: ${obj.band_low} – ${obj.band_high}</div>
+      <div class="muted" style="margin-top:4px;">Back-test (n=${obj.backtest_n}): MAE <strong>${obj.backtest_mae}</strong> pts · Hit rate <strong>${obj.backtest_hit_rate_pct}%</strong></div>
+    `;
+    return div;
+  };
+
+  grid.appendChild(makeCard("Revenue Score Nowcast", nc.revenue));
+  grid.appendChild(makeCard("Profit Score Nowcast", nc.profit));
+
+  const prod = document.createElement("div");
+  prod.className = "compare-card";
+  const vaLine = coeffs.va_per_person_hkd_k
+    ? `<div>Value added / person: <strong>HK$${coeffs.va_per_person_hkd_k.toLocaleString()}k</strong> (${coeffs.va_reference_year})</div>`
+    : `<div class="muted">No Four-Key VA/person breakdown published for this sector.</div>`;
+  prod.innerHTML = `
+    <h3 style="margin:0 0 6px;">Productivity &amp; Cost Calibration</h3>
+    ${vaLine}
+    <div class="muted" style="margin-top:4px;">Wage share: ${(coeffs.wage_share * 100).toFixed(0)}% · Rent: ${(coeffs.rent_share * 100).toFixed(0)}% · Input: ${(coeffs.input_share * 100).toFixed(0)}%</div>
+    <div class="muted">${coeffs.calibration_status || "Phase 1 baseline"}</div>
+  `;
+  grid.appendChild(prod);
+}
+
 async function renderCurrentIndustry() {
   window.HKCharts.disposeAllCharts();
   document.getElementById("drilldown-section").classList.add("hidden");
@@ -524,6 +570,7 @@ async function renderCurrentIndustry() {
   renderScores(snapshot);
   renderExecutiveBullets(snapshot);
   renderWhatChanged(state.manifest);
+  renderNowcastAndProductivity(snapshot);
   renderEventsStrip(events);
   renderSpreadAndBacktest(snapshot, events);
   renderCustomerSegments(snapshot);

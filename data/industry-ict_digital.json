@@ -2,7 +2,7 @@
   "schema_version": 1,
   "registry_version": "0.4-score-roles-2026-12-16",
   "events_version": "1.0-phase0-verified-2026-12-17",
-  "generated_at_hkt": "2026-12-17T15:47:13+08:00",
+  "generated_at_hkt": "2026-12-17T15:51:28+08:00",
   "industry_id": "ict_digital",
   "industry_name": "ICT & digital",
   "scores": {
@@ -537,6 +537,31 @@
       "risk": 47.8
     }
   ],
+  "nowcast": {
+    "model_note": "Damped-trend score nowcast computed privately; rolling 1-step out-of-sample MAE & directional hit rate shown.",
+    "revenue": {
+      "status": "ok",
+      "current_score": 48.6,
+      "next_period_estimate": 49.2,
+      "band_low": 42.1,
+      "band_high": 56.3,
+      "direction": "Stable",
+      "backtest_mae": 5.7,
+      "backtest_hit_rate_pct": 75.0,
+      "backtest_n": 8
+    },
+    "profit": {
+      "status": "ok",
+      "current_score": 57.0,
+      "next_period_estimate": 53.2,
+      "band_low": 48.3,
+      "band_high": 58.1,
+      "direction": "Softening",
+      "backtest_mae": 3.62,
+      "backtest_hit_rate_pct": 62.5,
+      "backtest_n": 8
+    }
+  },
   "executive_bullets": [
     {
       "driver": "Revenue momentum",
@@ -16438,5 +16463,11 @@
     "input_share": 0.24,
     "rate_sensitivity": 0.06,
     "note": "Baseline Phase 1 sensitivity (ASEA calibration in Phase 3)"
+  },
+  "hkex_listed_proxy": {
+    "status": "not_configured",
+    "label": "Listed-companies only (optional Phase 3 module)",
+    "note": "No HKEX listed-company CSV placed in private-etl/raw/hkex/; using HKMA bank-lending proxy only.",
+    "observations": []
   }
 }

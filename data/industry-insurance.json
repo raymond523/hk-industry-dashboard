@@ -2,7 +2,7 @@
   "schema_version": 1,
   "registry_version": "0.4-score-roles-2026-12-16",
   "events_version": "1.0-phase0-verified-2026-12-17",
-  "generated_at_hkt": "2026-12-17T15:47:13+08:00",
+  "generated_at_hkt": "2026-12-17T15:51:28+08:00",
   "industry_id": "insurance",
   "industry_name": "Insurance",
   "scores": {
@@ -554,6 +554,31 @@
       "risk": 43.8
     }
   ],
+  "nowcast": {
+    "model_note": "Damped-trend score nowcast computed privately; rolling 1-step out-of-sample MAE & directional hit rate shown.",
+    "revenue": {
+      "status": "ok",
+      "current_score": 51.2,
+      "next_period_estimate": 52.5,
+      "band_low": 44.5,
+      "band_high": 60.5,
+      "direction": "Expanding",
+      "backtest_mae": 6.42,
+      "backtest_hit_rate_pct": 37.5,
+      "backtest_n": 8
+    },
+    "profit": {
+      "status": "ok",
+      "current_score": 31.6,
+      "next_period_estimate": 35.0,
+      "band_low": 27.7,
+      "band_high": 42.3,
+      "direction": "Expanding",
+      "backtest_mae": 6.07,
+      "backtest_hit_rate_pct": 50.0,
+      "backtest_n": 8
+    }
+  },
   "executive_bullets": [
     {
       "driver": "Revenue momentum",
@@ -14955,6 +14980,16 @@
     "rent_share": 0.06,
     "input_share": 0.55,
     "rate_sensitivity": 0.12,
-    "note": "Input share reflects claims/benefits ratio proxy (Phase 1 baseline)"
+    "note": "Input share reflects claims/benefits ratio proxy (Phase 1 baseline)",
+    "va_per_person_hkd_k": 1677.1,
+    "va_reference_year": "2025",
+    "va_source": "C&SD Table 655-82101",
+    "calibration_status": "ASEA/Four-Key calibrated (2025)"
+  },
+  "hkex_listed_proxy": {
+    "status": "not_configured",
+    "label": "Listed-companies only (optional Phase 3 module)",
+    "note": "No HKEX listed-company CSV placed in private-etl/raw/hkex/; using HKMA bank-lending proxy only.",
+    "observations": []
   }
 }
